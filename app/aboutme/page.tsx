@@ -135,7 +135,7 @@ export default function AboutPage() {
                 <p>Customer-facing technical roles</p>
               </div>
             </div>
-            <div className="space-y-5 text-ink max-w-prose">
+            <div className="space-y-5 text-ink max-w-3xl">
               {intro.map((p, i) => (
                 <p key={i} className={i === 0 ? 'font-display font-medium text-xl md:text-2xl leading-snug tracking-tight' : ''}>
                   {p}
@@ -143,7 +143,7 @@ export default function AboutPage() {
               ))}
               <div className="flex flex-wrap gap-2 pt-2">
                 {interests.map(t => (
-                  <span key={t} className="label text-ink border border-ink px-2.5 py-1.5">{t}</span>
+                  <span key={t} className="label text-ink bg-cream/60 border border-line px-2.5 py-1.5">{t}</span>
                 ))}
               </div>
             </div>
@@ -161,7 +161,7 @@ export default function AboutPage() {
                 <div>
                   <h3 className="font-display font-extrabold text-title text-ink mb-1">{company}</h3>
                   <p className="label text-ink-muted mb-4">{role}</p>
-                  <ul className="space-y-2 list-none p-0 max-w-prose">
+                  <ul className="space-y-2 list-none p-0 max-w-3xl">
                     {description.map((item, i) => (
                       <li key={i} className="pl-5 relative before:content-['—'/''] before:absolute before:left-0 before:text-gold">
                         {item}

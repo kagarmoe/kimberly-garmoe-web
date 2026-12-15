@@ -1,0 +1,24 @@
+---
+title: PSARA Tube Lab
+description: A browser- and tablet-friendly vacuum tube inventory workbench, reference library, and unmarked-tube identification assistant built for the Puget Sound Antique Radio Association.
+status: active
+tech: [SvelteKit, TypeScript, PostgreSQL, Drizzle, Tailwind CSS]
+repo: https://github.com/kagarmoe/psara-tube-lab
+live: https://psara-tube-lab.onrender.com/
+draft: false
+---
+
+## Overview
+
+PSARA Tube Lab replaces desktop-only Excel/VBA spreadsheets for the Puget Sound Antique Radio Association (PSARA), letting club members search over 5,400 tubes across 700+ reference types on a phone or bench laptop.
+
+## Key capabilities
+
+- **Ranked club search** — 4-tier lookup (`Exact` → `Prefix` → `Substitutes` → `Family/Notes`) with live stock totals per physical box and layer, direction-aware substitute warnings, and 835 pinout and envelope diagrams
+- **Pull sheets & return ledger** — atomic PostgreSQL stock deductions for print-ready shop pick-lists and return condition logging (`Tested`, `Weak`, `Bad`, `NOS`, `Used`)
+- **Mystery tube helper** — deterministic 5-stage physical identification checklist (pin count, base socket, top cap, envelope silhouette, dimensions, filament continuity, visible electrodes) with optional BYOK/local Ollama photo assist
+- **Curator workbench** — batch spreadsheet import (`.xlsx`, `.xlsm`, `.csv`) with deduplication, quarantine review queue, and multi-sheet `.xlsx` export
+
+## Technical notes
+
+Built with SvelteKit (Svelte 5), TypeScript, Tailwind CSS v4, and PostgreSQL via Drizzle ORM, with a zero-PII design and Render.com + Docker Compose deployment support.

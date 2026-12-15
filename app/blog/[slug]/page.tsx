@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import { formatPostDate, getAllPosts, getPost } from '@/lib/content'
@@ -28,8 +29,12 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <Page>
         <PageHeader eyebrow={date} title={post.title} subtitle={post.description} />
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_3fr] gap-4 md:gap-16">
-          <div />
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_3fr] gap-6 md:gap-16">
+          <aside className="font-mono text-[0.8rem] text-ink-muted leading-relaxed">
+            <Link href="/blog" className="label text-ochre no-underline hover:underline">
+              ← All writing
+            </Link>
+          </aside>
           <div className="prose max-w-prose">
             <MDXRemote
               source={post.content}

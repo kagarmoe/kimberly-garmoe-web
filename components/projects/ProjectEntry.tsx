@@ -18,7 +18,7 @@ export function ProjectEntry({ project }: { project: Project }) {
         </div>
         <div>
           <h2 className="font-display font-extrabold text-heading text-ink mb-3">
-            <Link href={`/projects/${project.slug}`} className="no-underline hover:text-gold transition-colors">
+            <Link href={`/projects/${project.slug}`} className="no-underline hover:text-ochre transition-colors">
               {project.title}
             </Link>
           </h2>
