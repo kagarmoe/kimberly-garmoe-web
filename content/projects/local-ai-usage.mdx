@@ -1,0 +1,23 @@
+---
+title: local-ai-usage
+description: Weekly Claude Code and Codex token and cost tracking from local logs, orchestrated with swamp.
+status: active
+tech: [Deno, TypeScript, Swamp]
+repo: https://github.com/kagarmoe/local-ai-usage
+live: http://ai-usage.kimberlygarmoe.com/
+draft: false
+---
+
+## Overview
+
+`local-ai-usage` tracks weekly Claude Code and Codex token consumption and estimated API list-price costs from local session logs and a centralized chat archive, automated via [swamp](https://swamp-club.com).
+
+## How it works
+
+- **Scheduled scans** — runs weekly on `swamp serve`, scanning archived transcripts across machines and replacing a week only when the archive holds more calls
+- **Pricing & repricing** — fits Claude rates from `cost-state` records and prices Codex calls against monthly OpenAI list prices (refreshed weekly), with `codex reprice` for historical weeks
+- **Redacted public summary** — publishes a redacted weekly `summary.json` without leaking private project details
+
+## Technical notes
+
+Built with Deno and TypeScript as swamp behaviors and workflows, with automated tests (`deno task test`) and a static dashboard site.

@@ -149,8 +149,7 @@
   background: var(--color-cream);
   border: 1px solid var(--color-line);
   border-radius: 0.5rem;
-  padding: 1.5rem 1rem;
-  overflow-x: auto;
+  overflow: hidden;
 }
 
 [data-mermaid] svg {
@@ -180,7 +179,7 @@ svg[id^="mermaid-"] .node rect {
 }
 
 /* The source shows until mermaid draws it, and stays if it cannot. */
-[data-mermaid] > pre {
+[data-mermaid] pre {
   font-family: var(--font-plex-mono), monospace;
   font-size: 0.75rem;
   white-space: pre-wrap;

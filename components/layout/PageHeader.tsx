@@ -27,12 +27,12 @@ export function PageHeader({ eyebrow, title, subtitle }: Props) {
   )
 }
 
-/** Inner-page frame: banner strip, then padded content column on the grid. */
+/** Inner-page frame: banner strip, then full-width padded content on the grid. */
 export function Page({ children }: { children: React.ReactNode }) {
   return (
     <main className="md:grid-lines">
       <BannerStrip />
-      <div className="px-5 md:px-10 py-12 md:py-16 max-w-6xl">{children}</div>
+      <div className="w-full px-5 md:px-10 py-12 md:py-16">{children}</div>
     </main>
   )
 }

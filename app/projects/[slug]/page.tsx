@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import { getAllProjects, getProject } from '@/lib/content'
@@ -25,17 +26,22 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <Page>
         <PageHeader eyebrow={project.status} title={project.title} subtitle={project.description} />
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_3fr] gap-4 md:gap-16">
-          <div className="font-mono text-[0.8rem] text-ink-muted leading-relaxed">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_3fr] gap-6 md:gap-16">
+          <aside className="font-mono text-[0.8rem] text-ink-muted leading-relaxed space-y-4">
+            <div>
+              <Link href="/projects" className="label text-ochre no-underline hover:underline">
+                ← All projects
+              </Link>
+            </div>
             {project.tech && <p>{project.tech.join(', ')}</p>}
             {(project.repo || project.live || project.docs) && (
-              <ul className="list-none m-0 p-0 mt-4 space-y-1">
+              <ul className="list-none m-0 p-0 space-y-1">
                 {project.repo && <li><a href={project.repo}>Repository ↗</a></li>}
                 {project.live && <li><a href={project.live}>Live ↗</a></li>}
                 {project.docs && <li><a href={project.docs}>Docs ↗</a></li>}
               </ul>
             )}
-          </div>
+          </aside>
           <div className="prose max-w-prose">
             <MDXRemote source={project.content} />
           </div>

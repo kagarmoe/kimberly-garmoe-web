@@ -1,0 +1,24 @@
+---
+title: Bluepencil
+description: A model-driven editorial tool where a single YAML document-type spec drives diagnosing, interviewing, reassembling, and explaining a draft.
+status: in-progress
+tech: [Next.js, TypeScript, YAML, Zod]
+repo: https://github.com/kagarmoe/bluepencil
+live: https://bluepencil.kimberlygarmoe.com/
+draft: false
+---
+
+## Overview
+
+Bluepencil is a model-based editorial application grounded in document engineering: one YAML specification of a document type drives every screen and pass across a draft. Rather than generating prose from scratch, the tool interviews the writer and only adds what the writer supplies.
+
+## What it does
+
+- **Diagnose** — evaluates a draft against explicit, rule-ID'd structural and argumentation checks (such as BLUF, Minto pyramid, and Toulmin components)
+- **Ask** — asks the writer only for the missing pieces a draft needs
+- **Assemble** — reassembles the document from the writer's own answers
+- **Explain** — records and explains every change made in the pass
+
+## Status
+
+In progress. Core `spec`, `diagnose`, `ask`, `assemble`, and precomputed gallery passes are implemented in Next.js and TypeScript.

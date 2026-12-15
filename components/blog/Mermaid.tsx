@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 
 // The site palette (app/globals.css, docs/color-system.md) as hex: mermaid's
 // theme engine computes shades from these, so it needs plain colors, not var().
@@ -34,12 +34,13 @@ export const mermaidConfig = {
     tertiaryColor: palette.paper,
   },
   // Natural size, never shrunk to the column: the card scrolls a wide diagram instead.
-  flowchart: { curve: 'basis', padding: 14, useMaxWidth: false },
+  flowchart: { curve: 'basis', padding: 18, nodeSpacing: 44, rankSpacing: 56, useMaxWidth: false },
 } as const
 
 /** Draws a Mermaid diagram in the browser; mermaid loads only on pages that have one. */
 export function Mermaid({ chart }: { chart: string }) {
   const ref = useRef<HTMLDivElement>(null)
+  const [fitWidth, setFitWidth] = useState(true)
   // mermaid.render needs an id that is valid in a CSS selector.
   const id = `mermaid-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
 
@@ -60,8 +61,23 @@ export function Mermaid({ chart }: { chart: string }) {
 
   // Focusable so keyboard-only readers can scroll a diagram wider than the column.
   return (
-    <div ref={ref} data-mermaid className="not-prose my-10" tabIndex={0} role="region" aria-label="Diagram">
-      <pre>{chart}</pre>
+    <div data-mermaid tabIndex={0} role="region" aria-label="Diagram" className="not-prose my-10">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-line bg-paper/50">
+        <span className="label text-ochre">Diagram</span>
+        <button
+          type="button"
+          onClick={() => setFitWidth(v => !v)}
+          className="label text-ink-muted hover:text-ochre cursor-pointer bg-transparent border-0 p-0"
+        >
+          {fitWidth ? 'Natural size' : 'Fit to column'}
+        </button>
+      </div>
+      <div
+        ref={ref}
+        className={`p-6 md:p-8 overflow-x-auto ${fitWidth ? '[&_svg]:!w-full [&_svg]:!h-auto' : ''}`}
+      >
+        <pre>{chart}</pre>
+      </div>
     </div>
   )
 }

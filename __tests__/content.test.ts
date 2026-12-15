@@ -41,13 +41,13 @@ describe('getAllPosts', () => {
 
 describe('getPost', () => {
   it('returns the post with the matching slug', () => {
-    const post = getPost('hello')
+    const post = getPost('tailnet')
     expect(post).toBeDefined()
-    expect(post?.slug).toBe('hello')
-    expect(post?.title).toBe('Hello')
-    expect(post?.description).toBe('First post placeholder.')
-    expect(post?.date).toBe('2026-05-06')
-    expect(post?.content).toContain('Content here.')
+    expect(post?.slug).toBe('tailnet')
+    expect(post?.title).toBe('My tailnet')
+    expect(post?.description).toBe('How the machines on my tailnet work together around one swamp hub.')
+    expect(post?.date).toBe('2026-11-09')
+    expect(post?.content).toContain('How the machines on my home tailnet work together.')
   })
 
   it('returns undefined for an unknown slug', () => {

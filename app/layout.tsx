@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Geist, IBM_Plex_Mono, Instrument_Serif } from "nex
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { Nav } from "@/components/navigation/Nav";
+import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
 const displayFont = Bricolage_Grotesque({
@@ -57,7 +58,7 @@ export default function RootLayout({
       lang="en"
       className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} ${signatureFont.variable} antialiased`}
     >
-      <body>
+      <body className="min-h-screen flex flex-col">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-gold focus:text-ink label focus:no-underline"
@@ -65,9 +66,10 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Nav />
-        <div id="main-content" tabIndex={-1}>
+        <div id="main-content" tabIndex={-1} className="flex-1">
           {children}
         </div>
+        <Footer />
         <Script
           async
           src="https://www.googletagmanager.com/gtm.js?id=GTM-WMQCM997"

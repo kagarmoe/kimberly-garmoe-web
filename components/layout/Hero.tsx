@@ -9,8 +9,8 @@ const fragments = `kms.rotate(key) ?? rfc5280
 
 export function Hero() {
   return (
-    // Desktop height tracks the banner's own ratio (18:7 ≈ 2.57) so the image is barely scaled.
-    <section className="relative overflow-hidden bg-ink text-cream min-h-[calc(100svh-3.5rem)] md:min-h-0 md:aspect-[18/7]">
+    // Desktop height tracks the banner's own ratio (18:7 ≈ 2.57) with a 460px floor so elements never collide at md widths.
+    <section className="relative overflow-hidden bg-ink text-cream min-h-[calc(100svh-3.5rem)] md:min-h-[460px] lg:min-h-[520px] md:aspect-[18/7]">
       <Image
         src="/images/banner.jpg"
         alt=""
@@ -19,8 +19,8 @@ export function Hero() {
         sizes="100vw"
         className="object-cover object-center"
       />
-      {/* Legibility overlay: light from the bottom on mobile, none on desktop */}
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent md:hidden" />
+      {/* Legibility overlay: bottom-up on mobile, subtle right-edge scrim on desktop */}
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/35 to-transparent md:bg-gradient-to-l md:from-ink/55 md:via-ink/15 md:to-transparent" />
 
       {/* Raw fragments over the messy side — desktop only */}
       <pre
