@@ -19,11 +19,11 @@
   --text-display--letter-spacing: -0.045em;
 
   --text-heading: clamp(2.5rem, 7vw, 5.5rem);
-  --text-heading--line-height: 0.9;
+  --text-heading--line-height: 1.08;
   --text-heading--letter-spacing: -0.04em;
 
   --text-title: clamp(1.75rem, 4vw, 3rem);
-  --text-title--line-height: 0.95;
+  --text-title--line-height: 1.15;
   --text-title--letter-spacing: -0.03em;
 
   --text-label: 0.6875rem;
@@ -45,6 +45,7 @@
   html {
     background-color: var(--color-paper);
     color: var(--color-ink);
+    scroll-padding-block-start: 4rem;
   }
 
   body {
@@ -66,6 +67,10 @@
   :is(a, button, [tabindex]):focus-visible {
     outline: 2px solid var(--color-ochre);
     outline-offset: 2px;
+  }
+
+  :is(nav, footer) :is(a, button, [tabindex]):focus-visible {
+    outline-color: var(--color-gold);
   }
 
   h1, h2, h3, h4 {

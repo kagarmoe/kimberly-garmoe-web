@@ -5,7 +5,7 @@ import type { Post } from '@/lib/content/types'
 export function PostEntry({ post }: { post: Post }) {
   return (
     <article className="py-8 md:py-10 border-b border-line">
-      <div className="grid grid-cols-1 md:grid-cols-[1fr_3fr] gap-3 md:gap-16">
+      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-3 md:gap-16">
         <time dateTime={post.date} className="font-mono text-[0.8rem] text-ink-muted">
           {formatPostDate(post.date, { year: 'numeric', month: 'short' })}
         </time>

@@ -144,7 +144,7 @@ function SampleSection({ heading, samples }: { heading: string; samples: Sample[
         {samples.map(({ title, href, role, note, related }) => (
           <li
             key={href}
-            className="py-7 grid grid-cols-1 md:grid-cols-[1fr_3fr] gap-2 md:gap-16 items-baseline"
+            className="py-7 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-2 md:gap-16 items-baseline"
           >
             <p className="label text-ochre">{role}</p>
             <div className="space-y-2 max-w-3xl">
