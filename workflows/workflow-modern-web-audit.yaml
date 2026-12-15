@@ -19,6 +19,13 @@ inputs:
         - app
         - components
       description: Directories or files within repoDir to scan.
+    mode:
+      type: string
+      enum:
+        - full
+        - legacy-only
+      default: full
+      description: Audit mode (full runs legacy-scan plus deterministic a11y/CSS/typography checks).
 jobs:
   - name: audit
     description: Scan the target web app and verify the scanReport output
@@ -32,6 +39,7 @@ jobs:
           inputs:
             repoDir: ${{ inputs.repoDir }}
             targets: ${{ inputs.targets }}
+            mode: ${{ inputs.mode }}
         dependsOn: []
         weight: 0
         allowFailure: false
