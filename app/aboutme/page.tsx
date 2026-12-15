@@ -100,7 +100,7 @@ function Section({ label, children }: { label: string; children: React.ReactNode
   return (
     <section className="mb-20">
       <div className="border-t border-line pt-6 mb-10">
-        <p className="label text-ink-muted">{label}</p>
+        <h2 className="label text-ink-muted">{label}</h2>
       </div>
       {children}
     </section>
@@ -159,11 +159,11 @@ export default function AboutPage() {
                   <p>{location}</p>
                 </div>
                 <div>
-                  <h2 className="font-display font-extrabold text-title text-ink mb-1">{company}</h2>
+                  <h3 className="font-display font-extrabold text-title text-ink mb-1">{company}</h3>
                   <p className="label text-ink-muted mb-4">{role}</p>
                   <ul className="space-y-2 list-none p-0 max-w-prose">
                     {description.map((item, i) => (
-                      <li key={i} className="pl-5 relative before:content-['—'] before:absolute before:left-0 before:text-gold">
+                      <li key={i} className="pl-5 relative before:content-['—'/''] before:absolute before:left-0 before:text-gold">
                         {item}
                       </li>
                     ))}
@@ -208,7 +208,7 @@ export default function AboutPage() {
             <div />
             <ul className="space-y-2 list-none p-0">
               {certifications.map(cert => (
-                <li key={cert} className="pl-5 relative before:content-['—'] before:absolute before:left-0 before:text-gold">{cert}</li>
+                <li key={cert} className="pl-5 relative before:content-['—'/''] before:absolute before:left-0 before:text-gold">{cert}</li>
               ))}
             </ul>
           </div>
