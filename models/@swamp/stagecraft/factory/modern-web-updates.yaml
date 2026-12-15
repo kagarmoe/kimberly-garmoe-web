@@ -1,0 +1,78 @@
+type: '@swamp/stagecraft/factory'
+typeVersion: 2026.12.14.3
+id: 4efda20c-3e9c-4b56-841c-416572190b02
+name: modern-web-updates
+version: 1
+tags: {}
+globalArguments:
+  tracker: stagecraft-tracker
+  publish: after-write
+  definition:
+    schemaVersion: 5
+    description: |-
+      Apply modern-web-guidance updates to an existing web app: review the
+      guide and affected files, apply the modern pattern with required
+      fallbacks, verify with lint/tests and legacy-scan, and approve before done.
+    stages:
+      - id: plan
+        initial: true
+        description: Retrieve the modern-web-guidance guide and plan the update.
+        work:
+          mode: interactive
+        artifacts:
+          - name: plan
+            schema:
+              type: object
+              required: [guideId, approach]
+              properties:
+                guideId: { type: string, minLength: 1 }
+                approach: { type: string, minLength: 1 }
+        transitions:
+          - name: start-work
+            to: implement
+            gates:
+              - type: artifact-exists
+                config: { artifact: plan }
+      - id: implement
+        description: Apply the modern web pattern and keep required fallbacks.
+        work:
+          mode: interactive
+        artifacts:
+          - name: summary
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string, minLength: 1 }
+        transitions:
+          - name: verify
+            to: verify
+            gates:
+              - type: artifact-exists
+                config: { artifact: summary }
+      - id: verify
+        description: Verify lint, tests, and modern-web-guidance compliance, then approve.
+        work:
+          mode: interactive
+        evidence:
+          - name: checks
+            schema:
+              type: object
+              required: [passed]
+              properties:
+                passed: { type: boolean }
+        transitions:
+          - name: revise
+            to: implement
+            manual: true
+          - name: finish
+            to: done
+            gates:
+              - type: evidence-recorded
+                config: { name: checks }
+              - type: human-approval
+                config:
+                  id: approve-update
+      - id: done
+        terminal: true
+methods: {}
