@@ -60,7 +60,16 @@
   }
 
   a:hover {
-    color: var(--color-gold);
+    color: var(--color-ochre);
+  }
+
+  :is(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-ochre);
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
   }
 
   .font-display {
@@ -125,6 +134,10 @@
 .prose a {
   text-decoration-color: var(--color-gold);
   text-decoration-thickness: 2px;
+}
+
+.prose :is(p, li, blockquote) {
+  text-wrap: pretty;
 }
 
 .prose code {

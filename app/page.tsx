@@ -20,10 +20,13 @@ export default function Page() {
 
       <section className="md:grid-lines px-5 md:px-10 py-12 md:py-16 border-b border-line">
         <table className="w-full font-mono text-[0.8rem] leading-relaxed text-ink">
+          <caption className="sr-only">
+            Work pipeline from input domains through AI methods to customer outcomes
+          </caption>
           <tbody>
             {pipeline.map(({ k, what, where }) => (
               <tr key={k} className="align-top">
-                <td className="pr-6 md:pr-10 py-1 text-ochre w-12">{k}</td>
+                <th scope="row" className="pr-6 md:pr-10 py-1 text-ochre w-12 text-left font-normal">{k}</th>
                 <td className="pr-6 md:pr-10 py-1">{what}</td>
                 <td className="py-1 text-ink-muted whitespace-nowrap hidden sm:table-cell">{where}</td>
               </tr>

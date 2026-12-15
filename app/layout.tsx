@@ -65,7 +65,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Nav />
-        <div id="main-content">
+        <div id="main-content" tabIndex={-1}>
           {children}
         </div>
         <Script
