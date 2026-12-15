@@ -1,0 +1,77 @@
+id: a022dca9-ce41-4281-b2d7-8a92fe9d1d3a
+name: modern-web-audit
+description: >-
+  Run modern-web-guidance legacy-scan against an existing web app and produce
+  a structured scanReport with Stagecraft-ready update items.
+tags:
+  purpose: modern-web-audit
+inputs:
+  properties:
+    repoDir:
+      type: string
+      default: "."
+      description: Path to the target web app repository to scan.
+    targets:
+      type: array
+      items:
+        type: string
+      default:
+        - app
+        - components
+      description: Directories or files within repoDir to scan.
+jobs:
+  - name: audit
+    description: Scan the target web app and verify the scanReport output
+    steps:
+      - name: scan
+        description: Run modern-web-guidance legacy-scan against the target app
+        task:
+          type: model_method
+          modelIdOrName: modern-web-guidance
+          methodName: scan
+          inputs:
+            repoDir: ${{ inputs.repoDir }}
+            targets: ${{ inputs.targets }}
+        dependsOn: []
+        weight: 0
+        allowFailure: false
+      - name: assert-scanned
+        description: Verify the scan succeeded and wrote a scanReport
+        dependsOn:
+          - step: scan
+            condition:
+              type: succeeded
+        task:
+          type: assert
+          expr: data.latest("modern-web-guidance", "scanReport").attributes.ok == true
+          message: >-
+            modern-web-guidance scan failed: ${{ data.latest("modern-web-guidance", "scanReport").attributes.error }}
+        weight: 0
+        allowFailure: false
+    dependsOn: []
+    weight: 0
+  - name: ticket
+    description: Create Stagecraft tracker tickets for each modern-web-guidance update
+    dependsOn:
+      - job: audit
+        condition:
+          type: succeeded
+    steps:
+      - name: create-tickets
+        description: Create a Stagecraft tracker ticket for each update item found
+        forEach:
+          item: update
+          in: ${{ data.latest("modern-web-guidance", "scanReport").attributes.updates }}
+        task:
+          type: model_method
+          modelIdOrName: stagecraft-tracker
+          methodName: create
+          inputs:
+            title: ${{ self.update.title }}
+            body: ${{ self.update.summary }}
+            type: modernization
+        dependsOn: []
+        weight: 0
+        allowFailure: false
+    weight: 0
+version: 1

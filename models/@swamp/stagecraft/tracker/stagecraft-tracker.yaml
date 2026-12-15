@@ -1,0 +1,18 @@
+type: '@swamp/stagecraft/tracker'
+typeVersion: 2026.11.12.1
+id: 1d690ab8-84c6-49e5-94b9-b924fdab8f10
+name: stagecraft-tracker
+version: 1
+tags: {}
+globalArguments:
+  prefix: web
+  statuses:
+    - open
+    - in_progress
+    - shipped
+    - closed
+  types:
+    - modernization
+    - bug
+    - feature
+methods: {}

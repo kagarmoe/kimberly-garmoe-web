@@ -1,0 +1,8 @@
+# Responsive design
+## Overall best practices
+- Use `@container` for component-driven layouts adapt to parent container size, not viewport. See `size-aware-styling` (via `npx -y modern-web-guidance@latest retrieve "size-aware-styling"`) for details.
+- Use dynamic viewport units (`dvh`, `dvw`) not `vh`/`vw` to prevent layout breakage when mobile browser UI (like address bars) appears/disappears.
+- Use `aspect-ratio` on media elements (`<img>`, `<video>`) to reserve space during load and prevent Cumulative Layout Shift (CLS). For responsive layout mechanics (flexbox, grid, container query units, viewport units), see `css-layout` (via `npx -y modern-web-guidance@latest retrieve "css-layout"`).
+## Responsive typography
+- DO combine viewport- and font-relative units in `clamp()` so font sizes scale with viewport but stay in range, e.g. `clamp(2rem, 1rem + 5vw, 4rem)`. Adjust unit proportions to control font-size speed. Use font-relative min/max; keep max no more than 2.5 times min. Viewport units don't grow on zoom: Text grows only when min overtakes viewport value. With max no more than 2.5 times min, browser zoom (up to 500%) can still resize text to 200% (WCAG 1.4.4 Resize Text needs resize up to 200% without losing content/functionality).
+- DON'T use `vw` alone for font-size without `clamp()`; text can scale too small/large on extreme screens. To scale type and spacing with container instead of viewport, see `fluid-scaling` (via `npx -y modern-web-guidance@latest retrieve "fluid-scaling"`).
