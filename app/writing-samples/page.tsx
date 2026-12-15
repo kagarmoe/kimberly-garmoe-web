@@ -148,7 +148,7 @@ function SampleSection({ heading, samples }: { heading: string; samples: Sample[
           >
             <p className="label text-ochre">{role}</p>
             <div className="space-y-2 max-w-3xl">
-              <h3 className="font-display font-extrabold text-title text-ink">
+              <h3 className="font-display font-semibold text-title text-ink">
                 <a href={href} className="no-underline hover:text-ochre transition-colors">
                   {title} ↗
                 </a>

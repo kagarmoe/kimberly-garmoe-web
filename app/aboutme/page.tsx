@@ -135,7 +135,7 @@ export default function AboutPage() {
                 <p>Customer-facing technical roles</p>
               </div>
             </div>
-            <div className="space-y-5 text-ink max-w-3xl">
+            <div className="space-y-5 text-ink max-w-[68ch]">
               {intro.map((p, i) => (
                 <p key={i} className={i === 0 ? 'font-display font-medium text-xl md:text-2xl leading-snug tracking-tight' : ''}>
                   {p}
@@ -159,9 +159,9 @@ export default function AboutPage() {
                   <p>{location}</p>
                 </div>
                 <div>
-                  <h3 className="font-display font-extrabold text-title text-ink mb-1">{company}</h3>
+                  <h3 className="font-display font-semibold text-title text-ink mb-1">{company}</h3>
                   <p className="label text-ink-muted mb-4">{role}</p>
-                  <ul className="space-y-2 list-none p-0 max-w-3xl">
+                  <ul className="space-y-2 list-none p-0 max-w-[68ch]">
                     {description.map((item, i) => (
                       <li key={i} className="pl-5 relative before:content-['—'/''] before:absolute before:left-0 before:text-gold">
                         {item}
@@ -180,7 +180,7 @@ export default function AboutPage() {
               <div key={school} className={row}>
                 <p className="font-mono text-[0.8rem] text-ink-muted">{years}</p>
                 <div>
-                  <h3 className="font-display font-extrabold text-xl text-ink mb-1">{school}</h3>
+                  <h3 className="font-display font-semibold text-xl text-ink mb-1">{school}</h3>
                   <p className="text-ink-muted">{degree}</p>
                 </div>
               </div>

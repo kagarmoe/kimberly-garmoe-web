@@ -32,7 +32,7 @@ export function Nav() {
               <Link
                 href={href}
                 aria-current={active ? 'page' : undefined}
-                className={`label no-underline transition-colors hover:text-gold pb-1 border-b-2 ${
+                className={`label text-[0.8125rem] no-underline transition-colors hover:text-gold pb-1 border-b-2 ${
                   active ? 'border-gold text-gold' : 'border-transparent'
                 }`}
               >

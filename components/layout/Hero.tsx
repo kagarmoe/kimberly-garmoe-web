@@ -34,7 +34,7 @@ export function Hero() {
       <div className="relative z-10 flex flex-col gap-8 px-5 pt-10 pb-12 md:absolute md:inset-0 md:block md:p-0">
 
         <div className="md:absolute md:right-10 md:top-14 md:text-right">
-          <h1 className="font-display font-extrabold text-display text-cream">
+          <h1 className="font-display font-semibold text-display text-cream">
             Kimberly
             <br />
             Garmoe
@@ -57,7 +57,7 @@ export function Hero() {
 
         <p className="text-cream text-lg leading-snug max-w-sm md:max-w-md md:absolute md:right-10 md:bottom-10 md:text-right">
           Turning messy technical information into knowledge people and AI systems can{' '}
-          <em className="font-signature not-italic text-gold text-[1.15em]">actually use.</em>
+          <em className="font-display italic text-gold text-[1.15em]">actually use.</em>
         </p>
       </div>
     </section>

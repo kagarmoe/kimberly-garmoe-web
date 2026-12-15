@@ -10,7 +10,7 @@ export function PostEntry({ post }: { post: Post }) {
           {formatPostDate(post.date, { year: 'numeric', month: 'short' })}
         </time>
         <div>
-          <h2 className="font-display font-extrabold text-heading text-ink mb-3">
+          <h2 className="font-display font-semibold text-heading text-ink mb-3">
             <Link href={`/blog/${post.slug}`} className="no-underline hover:text-ochre transition-colors">
               {post.title}
             </Link>

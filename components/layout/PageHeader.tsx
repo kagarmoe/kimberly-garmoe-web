@@ -19,9 +19,9 @@ export function PageHeader({ eyebrow, title, subtitle }: Props) {
   return (
     <header className="mb-10 md:mb-14 pb-6 border-b border-ink">
       {eyebrow && <p className="label text-ink-muted mb-3">{eyebrow}</p>}
-      <h1 className="font-display font-extrabold text-heading text-ink">{title}</h1>
+      <h1 className="font-display font-semibold text-heading text-ink">{title}</h1>
       {subtitle && (
-        <p className="font-display font-light text-title text-ink-muted mt-2">{subtitle}</p>
+        <p className="font-display font-normal italic text-title text-ink-muted mt-2">{subtitle}</p>
       )}
     </header>
   )

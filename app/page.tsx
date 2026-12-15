@@ -44,7 +44,7 @@ export default function Page() {
         >
           <div>
             <p className="label text-ink group-hover:text-ochre transition-colors mb-2">About</p>
-            <p className="font-display font-extrabold text-2xl md:text-3xl leading-tight tracking-tight text-ink group-hover:text-ochre transition-colors">
+            <p className="font-display font-semibold text-2xl md:text-3xl leading-tight tracking-tight text-ink group-hover:text-ochre transition-colors">
               The problem I like, and how I got here
             </p>
           </div>
@@ -57,7 +57,7 @@ export default function Page() {
         >
           <div>
             <p className="label text-ink group-hover:text-ochre transition-colors mb-2">Writing</p>
-            <p className="font-display font-extrabold text-2xl md:text-3xl leading-tight tracking-tight text-ink group-hover:text-ochre transition-colors">
+            <p className="font-display font-semibold text-2xl md:text-3xl leading-tight tracking-tight text-ink group-hover:text-ochre transition-colors">
               Essays and technical notes
             </p>
           </div>
@@ -74,7 +74,7 @@ export default function Page() {
         >
           <div>
             <p className="label text-ink group-hover:text-ochre transition-colors mb-2">Projects</p>
-            <p className="font-display font-extrabold text-2xl md:text-3xl leading-tight tracking-tight text-ink group-hover:text-ochre transition-colors">
+            <p className="font-display font-semibold text-2xl md:text-3xl leading-tight tracking-tight text-ink group-hover:text-ochre transition-colors">
               Adored, Idle Chapters, and others
             </p>
           </div>

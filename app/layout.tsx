@@ -1,33 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
+import { IBM_Plex_Mono, Newsreader, Source_Serif_4 } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { Nav } from "@/components/navigation/Nav";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
-const displayFont = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const displayFont = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
-  axes: ["opsz"],
+  style: ["normal", "italic"],
 });
 
-const bodyFont = Geist({
-  variable: "--font-geist",
+const bodyFont = Source_Serif_4({
+  variable: "--font-source-serif",
   subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 const monoFont = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
-});
-
-const signatureFont = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
 });
 
 export const viewport: Viewport = {
@@ -56,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} ${signatureFont.variable} antialiased`}
+      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col">
         <a

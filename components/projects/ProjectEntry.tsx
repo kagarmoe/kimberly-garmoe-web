@@ -17,7 +17,7 @@ export function ProjectEntry({ project }: { project: Project }) {
           {project.tech && <p className="text-ink-muted mt-1">{project.tech.join(', ')}</p>}
         </div>
         <div>
-          <h2 className="font-display font-extrabold text-heading text-ink mb-3">
+          <h2 className="font-display font-semibold text-heading text-ink mb-3">
             <Link href={`/projects/${project.slug}`} className="no-underline hover:text-ochre transition-colors">
               {project.title}
             </Link>
