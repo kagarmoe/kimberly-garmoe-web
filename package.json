@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "screenshots": "playwright test --config=playwright.screenshots.config.ts"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.20",
@@ -22,6 +23,7 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.11",

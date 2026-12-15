@@ -60,3 +60,6 @@ next-env.d.ts
 
 # brainstorming companion sessions
 .superpowers/
+
+# PR screenshots (hosted on GitHub releases, never committed)
+pr-screenshots/
