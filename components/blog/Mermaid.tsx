@@ -5,8 +5,8 @@ import { useEffect, useId, useRef, useState } from 'react'
 // The site palette (app/globals.css, docs/color-system.md) as hex: mermaid's
 // theme engine computes shades from these, so it needs plain colors, not var().
 const palette = {
-  paper: '#EDE4CF',
-  cream: '#F9F3E7',
+  paper: '#EDE2CB',
+  cream: '#F9F4E6',
   ink: '#162D2C',
   inkMuted: '#416261',
 }
