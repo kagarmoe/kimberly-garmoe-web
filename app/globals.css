@@ -2,15 +2,13 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  /* Palette — derived from the banner (public/images/banner.jpg):
-     cream and gold on the messy side, deep teal-green on the structured side.
-     Gold is the single accent. See docs/color-system.md. */
-  --color-paper: hsl(42 45% 87%);
+  /* Warm Stone (low-chroma near-neutral paper) */
+  --color-paper: #F6F5F1;
   --color-ink: hsl(178 35% 13%);
   --color-ink-muted: hsl(178 20% 32%);
   --color-gold: hsl(40 70% 55%);
   --color-ochre: hsl(38 65% 27%); /* ≥ 4.5:1 on paper for small text */
-  --color-cream: hsl(42 60% 94%);
+  --color-cream: #FFFFFF;
   --color-line: hsl(178 35% 13% / 0.11);
 
   /* Type scale */
