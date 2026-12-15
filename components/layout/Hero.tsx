@@ -25,7 +25,7 @@ export function Hero() {
       {/* Raw fragments over the messy side — desktop only */}
       <pre
         aria-hidden="true"
-        className="fragments hidden md:block absolute left-10 top-16 m-0 font-mono text-[0.8rem] leading-relaxed tracking-wide text-ink origin-top-left"
+        className="fragments hidden md:block absolute left-10 top-16 m-0 font-mono text-[0.8rem] leading-relaxed tracking-wide text-ink bg-cream/65 backdrop-blur-[1px] px-3 py-2 origin-top-left"
       >
         {fragments}
       </pre>

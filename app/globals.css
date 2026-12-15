@@ -56,8 +56,12 @@
 
   a {
     color: inherit;
-    text-decoration-color: var(--color-gold);
+    text-decoration-color: var(--color-ochre);
     text-underline-offset: 0.2em;
+  }
+
+  :is(nav, footer) a {
+    text-decoration-color: var(--color-gold);
   }
 
   a:hover {
@@ -137,7 +141,7 @@
 }
 
 .prose a {
-  text-decoration-color: var(--color-gold);
+  text-decoration-color: var(--color-ochre);
   text-decoration-thickness: 2px;
 }
 
