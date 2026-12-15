@@ -74,6 +74,8 @@ export function Mermaid({ chart }: { chart: string }) {
       </div>
       <div
         ref={ref}
+        tabIndex={0}
+        aria-label="Scrollable diagram"
         className={`p-6 md:p-8 overflow-x-auto ${fitWidth ? '[&_svg]:!w-full [&_svg]:!h-auto' : ''}`}
       >
         <pre>{chart}</pre>

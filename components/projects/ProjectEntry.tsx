@@ -11,7 +11,7 @@ const statusLabel: Record<Project['status'], string> = {
 export function ProjectEntry({ project }: { project: Project }) {
   return (
     <article className="py-8 md:py-10 border-b border-line">
-      <div className="grid grid-cols-1 md:grid-cols-[1fr_3fr] gap-3 md:gap-16">
+      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-3 md:gap-16">
         <div className="font-mono text-[0.8rem] leading-relaxed">
           <p className="label text-ochre">{statusLabel[project.status]}</p>
           {project.tech && <p className="text-ink-muted mt-1">{project.tech.join(', ')}</p>}

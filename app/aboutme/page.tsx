@@ -107,7 +107,7 @@ function Section({ label, children }: { label: string; children: React.ReactNode
   )
 }
 
-const row = 'grid grid-cols-1 md:grid-cols-[1fr_3fr] gap-4 md:gap-16'
+const row = 'grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-4 md:gap-16'
 
 export default function AboutPage() {
   return (
