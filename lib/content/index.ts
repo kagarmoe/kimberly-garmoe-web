@@ -106,6 +106,21 @@ export function getAllProjects(): Project[] {
     .sort((a, b) => a.title.localeCompare(b.title))
 }
 
+/** How a project's status reads on the page, everywhere it shows. */
+export const projectStatusLabel: Record<ProjectStatus, string> = {
+  active: 'Active',
+  'in-progress': 'In progress',
+  planned: 'Planned',
+  archived: 'Archived',
+}
+
+/** The project the home page features, and the names its card leads with, featured first. */
+export function homeProjects(projects: Project[]): { featured?: Project; names: string[] } {
+  const featured = projects.find(p => p.status === 'active') ?? projects[0]
+  const rest = projects.filter(p => p !== featured && p.status !== 'planned' && p.status !== 'archived')
+  return { featured, names: [featured, ...rest].filter(Boolean).slice(0, 2).map(p => p!.title) }
+}
+
 export function getProject(slug: string): Project | undefined {
   return getAllProjects().find(p => p.slug === slug)
 }

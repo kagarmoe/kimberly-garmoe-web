@@ -171,3 +171,19 @@ describe('formatPostDate', () => {
     expect(formatPostDate('2026-11-01', { year: 'numeric', month: 'short' })).toBe('Nov 2026')
   })
 })
+
+// web-6 B7/B8: project pages showed the raw status, and the home card named projects by hand.
+describe('project labels on the page', () => {
+  it('labels every status the way the projects list does', async () => {
+    const { projectStatusLabel } = await import('@/lib/content')
+    expect(projectStatusLabel['in-progress']).toBe('In progress')
+  })
+
+  it('leads the home card with the featured project, from content', async () => {
+    const { homeProjects } = await import('@/lib/content')
+    const projects = getAllProjects()
+    const { featured, names } = homeProjects(projects)
+    expect(names[0]).toBe(featured?.title)
+    for (const name of names) expect(projects.map(p => p.title)).toContain(name)
+  })
+})

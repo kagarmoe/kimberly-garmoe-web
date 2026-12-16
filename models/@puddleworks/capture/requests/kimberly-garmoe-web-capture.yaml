@@ -1,0 +1,17 @@
+type: '@puddleworks/capture/requests'
+typeVersion: 2026.12.14.1
+id: a576d8fe-80ef-4438-849a-b3f6eafc5ad4
+name: kimberly-garmoe-web-capture
+version: 1
+tags: {}
+globalArguments:
+  appUrl: 'http://127.0.0.1:3003'
+  defaultAs: claude@agents.invalid
+  searchRegistry: false
+  newSpecKind: app
+  search: search
+  standInAgent: ''
+  standInTurnMinutes: 25
+  builderAgentAs: ''
+  requesterAgentAs: ''
+methods: {}

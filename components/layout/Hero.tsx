@@ -10,17 +10,18 @@ const fragments = `kms.rotate(key) ?? rfc5280
 export function Hero() {
   return (
     // Desktop height tracks the banner's own ratio (18:7 ≈ 2.57) with a 460px floor so elements never collide at md widths.
-    <section className="relative overflow-hidden bg-ink text-cream min-h-[calc(100svh-3.5rem)] md:min-h-[460px] lg:min-h-[520px] md:aspect-[18/7]">
+    // Height, not aspect-ratio: with aspect-ratio a min-height also sets a min-width (460 × 18/7 = 1183px) and the page scrolls sideways.
+    <section className="relative overflow-hidden bg-ink text-cream min-h-[calc(100svh-3.5rem)] md:min-h-0 md:h-[max(460px,calc(100vw*7/18))] lg:h-[max(520px,calc(100vw*7/18))]">
       <Image
         src="/images/banner.jpg"
         alt=""
         fill
-        priority
+        preload
         sizes="100vw"
         className="object-cover object-center"
       />
-      {/* Legibility overlay: bottom-up on mobile, subtle right-edge scrim on desktop */}
-      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/35 to-transparent md:bg-gradient-to-l md:from-ink/55 md:via-ink/15 md:to-transparent" />
+      {/* Legibility overlay: on mobile the name and label sit at the top, so it darkens both ends; subtle right-edge scrim on desktop */}
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/45 to-ink/75 md:bg-gradient-to-l md:from-ink/55 md:via-ink/15 md:to-transparent" />
 
       {/* Raw fragments over the messy side — desktop only */}
       <pre
@@ -49,7 +50,6 @@ export function Hero() {
             src="/images/headshot.jpeg"
             alt="Kimberly Garmoe"
             fill
-            priority
             sizes="(max-width: 768px) 60vw, 22vw"
             className="object-cover object-[center_8%]"
           />

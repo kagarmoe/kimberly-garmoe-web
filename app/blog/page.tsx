@@ -1,8 +1,10 @@
+import { routeMetadata } from '@/lib/metadata'
 import { getAllPosts } from '@/lib/content'
 import { PostEntry } from '@/components/blog/PostEntry'
 import { Page, PageHeader } from '@/components/layout/PageHeader'
 
 export const metadata = {
+  ...routeMetadata('/blog'),
   title: 'Writing',
   description: 'Essays and technical notes by Kimberly Garmoe.',
 }
