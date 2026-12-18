@@ -3,6 +3,7 @@
     "version": "2026.10.23.2",
     "pulledAt": "2026-11-09T07:21:42.812Z",
     "files": [
+      ".swamp/pulled-extensions/@swamp/vercel/drains/dependency-audit.json",
       ".swamp/pulled-extensions/@swamp/vercel/drains/files/LICENSE.txt",
       ".swamp/pulled-extensions/@swamp/vercel/drains/files/README.md",
       ".swamp/pulled-extensions/@swamp/vercel/drains/manifest.yaml",
@@ -10,7 +11,7 @@
       ".swamp/pulled-extensions/@swamp/vercel/drains/models/drains.ts"
     ],
     "checksum": "4b3823bdb6bac0dd1422120b4cafc593774731fe775bb0bda72b6cdb1b621cb6",
-    "filesChecksum": "bfe0e447691ad736990ab5081ba7412ed471157cd65ef511b77e37ab256b3236",
+    "filesChecksum": "d7ffbe0f89dcf854f66fc633dc01b9cc2accc402ff13ef4e6ebee1524f52fe49",
     "serverUrl": "https://swamp-club.com",
     "publishedChannel": "stable"
   },
@@ -18,6 +19,7 @@
     "version": "2026.10.27.1",
     "pulledAt": "2026-11-07T22:43:19.280Z",
     "files": [
+      ".swamp/pulled-extensions/@dataverket/github/dependency-audit.json",
       ".swamp/pulled-extensions/@dataverket/github/files/LICENSE.md",
       ".swamp/pulled-extensions/@dataverket/github/files/README.md",
       ".swamp/pulled-extensions/@dataverket/github/manifest.yaml",
@@ -26,7 +28,7 @@
       ".swamp/pulled-extensions/@dataverket/github/models/repo_settings.ts"
     ],
     "checksum": "64f6368434398b54632a76f7a928e8d3bad10800500359cec23049f16cdaba76",
-    "filesChecksum": "5bb116d970c5f7343f094a416880534dde4e8aa091c9bc35112bbf40a35b6a76",
+    "filesChecksum": "011d862efe8c5a958cdfdd9b3039fb2df0076ef1fbbdfd01078fb6c472ec8856",
     "serverUrl": "https://swamp-club.com",
     "publishedChannel": "stable"
   },
@@ -51,6 +53,7 @@
       ".swamp/pulled-extensions/@swamp/stagecraft/apps/studio/dist/index.html",
       ".swamp/pulled-extensions/@swamp/stagecraft/apps/studio/dist/studio.css",
       ".swamp/pulled-extensions/@swamp/stagecraft/apps/studio/package.json",
+      ".swamp/pulled-extensions/@swamp/stagecraft/dependency-audit.json",
       ".swamp/pulled-extensions/@swamp/stagecraft/files/LICENSE.txt",
       ".swamp/pulled-extensions/@swamp/stagecraft/files/README.md",
       ".swamp/pulled-extensions/@swamp/stagecraft/files/REFERENCE.md",
@@ -165,7 +168,7 @@
       ".swamp/pulled-extensions/@swamp/stagecraft/workflows/start_from_ticket.yaml"
     ],
     "checksum": "851769b8e76deaa3776515dfb21ce3eb7f32cfdaa7c8ed4509017bb88f1ecabe",
-    "filesChecksum": "43c342b0cc6e77e800da5b0499c3f60e95c03345cb15347510f84f5acba7b12b",
+    "filesChecksum": "81c24e421fcfc3179ca9639398d8efc2a28b2c958b750e8ee42ac9a168829a45",
     "serverUrl": "https://swamp-club.com",
     "publishedChannel": "stable"
   }
