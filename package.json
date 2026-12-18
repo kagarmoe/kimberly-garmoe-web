@@ -26,11 +26,11 @@
     "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
-    "eslint-config-next": "16.5.0",
+    "eslint-config-next": "16.5.1",
     "tailwindcss": "^4",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
