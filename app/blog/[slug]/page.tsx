@@ -1,3 +1,4 @@
+import { routeMetadata } from '@/lib/metadata'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { MDXRemote } from 'next-mdx-remote/rsc'
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const post = getPost(slug)
   if (!post) return {}
-  return { title: post.title, description: post.description }
+  return { title: post.title, description: post.description, ...routeMetadata(`/blog/${slug}`) }
 }
 
 export default async function BlogPostPage({ params }: Props) {

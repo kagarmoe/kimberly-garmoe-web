@@ -1,8 +1,10 @@
+import { routeMetadata } from '@/lib/metadata'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Page, PageHeader } from '@/components/layout/PageHeader'
 
 export const metadata: Metadata = {
+  ...routeMetadata('/aboutme'),
   title: 'About',
   description: 'Turning messy technical information into knowledge people and AI systems can actually use.',
 }
