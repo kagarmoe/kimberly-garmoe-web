@@ -182,6 +182,7 @@
       ".swamp/pulled-extensions/@puddleworks/capture/apps/capture/dist/assets/index-D3CwJaDn.css",
       ".swamp/pulled-extensions/@puddleworks/capture/apps/capture/dist/index.html",
       ".swamp/pulled-extensions/@puddleworks/capture/apps/capture/package.json",
+      ".swamp/pulled-extensions/@puddleworks/capture/dependency-audit.json",
       ".swamp/pulled-extensions/@puddleworks/capture/files/LICENSE",
       ".swamp/pulled-extensions/@puddleworks/capture/files/README.md",
       ".swamp/pulled-extensions/@puddleworks/capture/files/docs/slack/capture-app-manifest.yaml",
@@ -241,7 +242,7 @@
       ".swamp/pulled-extensions/@puddleworks/capture/workflows/workflow-capture-stand-in.yaml"
     ],
     "checksum": "78c16698c0606cc4ff184545b7c26efe920db8fde9a2ae0a04c2f8ad4f94c91c",
-    "filesChecksum": "b2edfada83b3a73fbd1e0ddca2dc3861b6aac7cd068ba77da2528e7e624e469e",
+    "filesChecksum": "1c3b2711076ec41e234d7fee67901019dda078418507a5dc99e9fda6dd8e8522",
     "serverUrl": "https://swamp-club.com",
     "publishedChannel": "stable"
   }
