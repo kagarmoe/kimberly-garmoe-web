@@ -51,11 +51,17 @@ describe('mermaid fences in posts', () => {
   })
 
   // cr-196-5 (devswamp-199): a wide diagram scrolls sideways; keyboard-only readers need focus to scroll it.
-  it('makes the diagram card a focusable, labelled region', async () => {
+  // web-6 B4: exactly one tab stop per diagram, and it is the labelled region that scrolls.
+  it('makes the diagram scroller its one focusable, labelled region', async () => {
     const html = await render(post, 'md')
-    const card = html.match(/<div[^>]*data-mermaid[^>]*>/)?.[0] ?? ''
-    expect(card).toContain('tabindex="0"')
-    expect(card).toContain('role="region"')
-    expect(card).toMatch(/aria-label="[^"]+"/)
+    const stops = html.match(/<[^>]*tabindex="0"[^>]*>/g) ?? []
+    expect(stops).toHaveLength(1)
+    expect(stops[0]).toContain('role="region"')
+    expect(stops[0]).toMatch(/aria-label="[^"]+"/)
+  })
+
+  // web-6 B6: mermaid measured text with a font the site no longer loads.
+  it('measures diagram text in a font the site loads', () => {
+    expect(mermaidConfig.themeVariables.fontFamily).toContain('--font-source-serif')
   })
 })

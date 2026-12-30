@@ -1,6 +1,8 @@
+import { routeMetadata } from '@/lib/metadata'
 import { Page, PageHeader } from '@/components/layout/PageHeader'
 
 export const metadata = {
+  ...routeMetadata('/writing-samples'),
   title: 'Technical writing samples',
   description: 'Published technical writing, editing, and documentation architecture by Kimberly Garmoe.',
 }

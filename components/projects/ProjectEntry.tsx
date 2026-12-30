@@ -1,19 +1,13 @@
 import Link from 'next/link'
+import { projectStatusLabel } from '@/lib/content'
 import type { Project } from '@/lib/content/types'
-
-const statusLabel: Record<Project['status'], string> = {
-  active: 'Active',
-  'in-progress': 'In progress',
-  planned: 'Planned',
-  archived: 'Archived',
-}
 
 export function ProjectEntry({ project }: { project: Project }) {
   return (
     <article className="py-8 md:py-10 border-b border-line">
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-3 md:gap-16">
         <div className="font-mono text-[0.8rem] leading-relaxed">
-          <p className="label text-ochre">{statusLabel[project.status]}</p>
+          <p className="label text-ochre">{projectStatusLabel[project.status]}</p>
           {project.tech && <p className="text-ink-muted mt-1">{project.tech.join(', ')}</p>}
         </div>
         <div>

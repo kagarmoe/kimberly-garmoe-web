@@ -4,6 +4,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { Nav } from "@/components/navigation/Nav";
 import { Footer } from "@/components/layout/Footer";
+import { routeMetadata } from "@/lib/metadata";
 import "./globals.css";
 
 const displayFont = Newsreader({
@@ -36,10 +37,9 @@ export const metadata: Metadata = {
   },
   description: 'Turning messy technical information into knowledge people and AI systems can actually use. Technical knowledge systems, AI agents and developer infrastructure, customer solutions.',
   metadataBase: new URL('https://kimberlygarmoe.com'),
-  openGraph: {
-    siteName: 'Kimberly Garmoe',
-    locale: 'en_US',
-  },
+  // Pages set their own canonical; the layout only supplies the share card.
+  openGraph: routeMetadata('/').openGraph,
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({
