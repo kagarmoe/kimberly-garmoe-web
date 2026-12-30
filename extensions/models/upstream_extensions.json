@@ -36,6 +36,7 @@
     "version": "2026.12.14.3",
     "pulledAt": "2026-12-15T01:32:49.385Z",
     "files": [
+      ".agents/skills/stagecraft",
       ".claude/skills/stagecraft",
       ".swamp/pulled-extensions/@swamp/stagecraft/apps/studio/app.yaml",
       ".swamp/pulled-extensions/@swamp/stagecraft/apps/studio/bun.lock",
@@ -165,7 +166,8 @@
       ".swamp/pulled-extensions/@swamp/stagecraft/workflows/repin.yaml",
       ".swamp/pulled-extensions/@swamp/stagecraft/workflows/run_on_enter.yaml",
       ".swamp/pulled-extensions/@swamp/stagecraft/workflows/snapshot.yaml",
-      ".swamp/pulled-extensions/@swamp/stagecraft/workflows/start_from_ticket.yaml"
+      ".swamp/pulled-extensions/@swamp/stagecraft/workflows/start_from_ticket.yaml",
+      ".swamp/pulled-extensions/skills/stagecraft"
     ],
     "checksum": "851769b8e76deaa3776515dfb21ce3eb7f32cfdaa7c8ed4509017bb88f1ecabe",
     "filesChecksum": "81c24e421fcfc3179ca9639398d8efc2a28b2c958b750e8ee42ac9a168829a45",
