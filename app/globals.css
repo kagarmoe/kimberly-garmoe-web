@@ -62,8 +62,11 @@
     text-decoration-color: var(--color-gold);
   }
 
-  a:hover {
-    color: var(--color-ochre);
+  /* Gated so a tap on touch screens does not leave the colour latched. */
+  @media (hover: hover) {
+    a:hover {
+      color: var(--color-ochre);
+    }
   }
 
   :is(a, button, [tabindex]):focus-visible {
@@ -149,6 +152,12 @@
 
 .prose code {
   font-family: var(--font-plex-mono), monospace;
+}
+
+/* The typography plugin wraps inline code in literal backticks; the mono face marks it already. */
+.prose code::before,
+.prose code::after {
+  content: none;
 }
 
 /* Mermaid diagrams in posts (components/blog/Mermaid.tsx): a cream card on paper. */

@@ -1,6 +1,7 @@
+import { routeMetadata } from '@/lib/metadata'
 import Link from 'next/link'
 import { Hero } from '@/components/layout/Hero'
-import { formatPostDate, getAllPosts, getAllProjects } from '@/lib/content'
+import { formatPostDate, getAllPosts, getAllProjects, homeProjects } from '@/lib/content'
 
 const pipeline = [
   { k: 'in', what: 'cryptography · identity · infrastructure automation · APIs · developer tooling', where: 'AWS, Chef' },
@@ -8,10 +9,12 @@ const pipeline = [
   { k: 'out', what: 'knowledge that people and AI systems can actually use', where: 'customer solutions' },
 ]
 
+export const metadata = routeMetadata('/')
+
 export default function Page() {
   const latestPost = getAllPosts()[0]
   const projects = getAllProjects()
-  const featuredProject = projects.find(p => p.status === 'active') ?? projects[0]
+  const { featured: featuredProject, names: projectNames } = homeProjects(projects)
 
   return (
     <main>
@@ -75,7 +78,7 @@ export default function Page() {
           <div>
             <p className="label text-ink group-hover:text-ochre transition-colors mb-2">Projects</p>
             <p className="font-display font-semibold text-2xl md:text-3xl leading-tight tracking-tight text-ink group-hover:text-ochre transition-colors">
-              Adored, Idle Chapters, and others
+              {projectNames.length ? `${projectNames.join(', ')}, and others` : 'Projects'}
             </p>
           </div>
           {featuredProject && (
