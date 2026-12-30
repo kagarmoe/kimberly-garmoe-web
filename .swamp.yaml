@@ -5,3 +5,7 @@ tools:
   - claude
 gitignoreManaged: true
 upgradedAt: "2026-12-29T11:13:07.561Z"
+datastore:
+  type: filesystem
+  path: $HOME/swamp-data/kimberly-garmoe-web
+  format: 3
