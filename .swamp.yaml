@@ -4,6 +4,11 @@ repoId: c2cc9067-ff11-4693-887f-c1c571f721e4
 tools:
   - claude
 gitignoreManaged: true
+extensionInstallPolicy: trusted
+trustedCollectives:
+  - swamp
+  - dataverket
+  - puddleworks
 upgradedAt: "2026-12-29T11:13:07.561Z"
 datastore:
   type: filesystem
