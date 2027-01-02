@@ -1,4 +1,4 @@
-swampVersion: 20270101.011655.0
+swampVersion: 20270102.035353.0
 initializedAt: "2026-09-30T21:39:25.804Z"
 repoId: c2cc9067-ff11-4693-887f-c1c571f721e4
 tools:
@@ -14,7 +14,7 @@ trustedCollectives:
   - swamp
   - dataverket
   - puddleworks
-upgradedAt: "2027-01-01T11:13:02.839Z"
+upgradedAt: "2027-01-02T11:13:14.589Z"
 datastore:
   type: filesystem
   path: $HOME/swamp-data/kimberly-garmoe-web
